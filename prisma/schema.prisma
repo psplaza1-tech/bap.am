@@ -1,0 +1,282 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique
+  password_hash String
+  role          String   @default("super_admin")
+  permissions   Json?
+  avatar_url    String   @default("")
+  @@map("admins")
+}
+
+model Event {
+  id         Int      @id @default(autoincrement())
+  title      String
+  event_date DateTime @db.Date
+  type       String   @default("event") // event, deadline, meeting
+  created_at DateTime @default(now())
+  @@map("events")
+}
+
+model News {
+  id           Int      @id @default(autoincrement())
+  
+  // Английский контент
+  title_en     String   @default("")
+  content_en   String   @db.Text @default("")
+
+  // Армянский контент
+  title_hy     String   @default("")
+  content_hy   String   @db.Text @default("")
+
+  image_url    Json
+  publish_date DateTime @db.Date
+  
+  // [NEW] Добавляем категорию
+  category     String   @default("general") 
+
+  created_at   DateTime @default(now())
+  
+  @@map("news")
+}
+
+model Gallery {
+  id         Int      @id @default(autoincrement())
+  type       String   // photo, video, mixed
+  media_url  Json     // Убрали default
+  caption    String
+  created_at DateTime @default(now())
+  @@map("gallery")
+}
+
+model Application {
+  id         Int      @id @default(autoincrement())
+  full_name  String
+  email      String
+  college    String
+  idea       String   @db.Text
+  full_data  Json     
+  status     String   @default("pending")
+  created_at DateTime @default(now())
+  @@map("applications")
+}
+model HomeSettings {
+  id Int @id @default(autoincrement())
+  
+  // Hero Секция (EN)
+  hero_title_en String @default("Build Your")
+  hero_subtitle_en String @default("Future Business")
+  hero_desc_en String @db.Text @default("Join the ecosystem...")
+  hero_badge_en String @default("StudentBiz Ecosystem")
+  hero_cta_primary_label_en String @default("Apply Now")
+  hero_cta_primary_href String @default("/{lang}/apply")
+  hero_cta_secondary_label_en String @default("Explore Events")
+  hero_cta_secondary_href String @default("/{lang}#calendar")
+  
+  // Hero Секция (HY)
+  hero_title_hy String @default("Ստեղծիր քո")
+  hero_subtitle_hy String @default("Ապագա Բիզնեսը")
+  hero_desc_hy String @db.Text @default("Միացեք էկոհամակարգին...")
+  hero_badge_hy String @default("StudentBiz Էկոհամակարգ")
+  hero_cta_primary_label_hy String @default("Դիմել հիմա")
+  hero_cta_secondary_label_hy String @default("Դիտել միջոցառումները")
+
+  // Hero Card (under slider)
+  hero_card_title_en String @default("StudentBiz")
+  hero_card_subtitle_en String @default("Your Success Platform")
+  hero_card_title_hy String @default("StudentBiz")
+  hero_card_subtitle_hy String @default("Քո հաջողության հարթակը")
+  hero_card_logo_url String @default("")
+
+  // Статистика
+  stat_1_value String @default("50+")
+  stat_1_label_en String @default("Colleges")
+  stat_1_label_hy String @default("Կոլեջներ")
+
+  stat_2_value String @default("120+")
+  stat_2_label_en String @default("Startups")
+  stat_2_label_hy String @default("Ստարտափներ")
+
+  stat_3_value String @default("∞")
+  stat_3_label_en String @default("Opportunities")
+  stat_3_label_hy String @default("Հնարավորություն")
+
+  // Слайдер
+  slider_images Json // Убрали default
+
+  updated_at DateTime @updatedAt
+  @@map("home_settings")
+}
+
+model AboutPage {
+  id Int @id @default(autoincrement())
+  status String @default("published")
+
+  hero_title_en String @default("About StudentBiz")
+  hero_subtitle_en String @default("Student Business Incubator")
+  hero_desc_en String @db.Text @default("A national platform for student entrepreneurship, partnerships, and innovation.")
+
+  hero_title_hy String @default("StudentBiz Մեր Մասին")
+  hero_subtitle_hy String @default("Ուսանողական Բիզնես Ինկուբատոր")
+  hero_desc_hy String @db.Text @default("Ուսանողական ձեռներեցության, գործընկերության և նորարարության ազգային հարթակ։")
+
+  story_title_en String @default("Our Story")
+  story_body_en String @db.Text @default("StudentBiz unites students, mentors, and institutions to build real businesses and real impact.")
+  story_title_hy String @default("Մեր Պատմությունը")
+  story_body_hy String @db.Text @default("StudentBiz-ը միավորում է ուսանողներին, մենթորներին և հաստատություններին՝ ստեղծելու իրական բիզնես և իրական ազդեցություն։")
+
+  mission_title_en String @default("Mission")
+  mission_body_en String @db.Text @default("Enable students to launch sustainable ventures through practical education and ecosystem support.")
+  mission_title_hy String @default("Առաքելություն")
+  mission_body_hy String @db.Text @default("Ուսանողներին օգնել ստեղծել կայուն բիզնեսներ՝ գործնական կրթության և համայնքային աջակցության միջոցով։")
+
+  vision_title_en String @default("Vision")
+  vision_body_en String @db.Text @default("A connected ecosystem where student innovation accelerates national growth.")
+  vision_title_hy String @default("Տեսլական")
+  vision_body_hy String @db.Text @default("Միավորված էկոհամակարգ, որտեղ ուսանողական նորարարությունը արագացնում է ազգային զարգացումը։")
+
+  values_title_en String @default("Core Values")
+  values_title_hy String @default("Հիմնական Արժեքներ")
+  value_1_title_en String @default("Integrity")
+  value_1_body_en String @db.Text @default("Transparent processes and responsible leadership.")
+  value_1_title_hy String @default("Ամբողջականություն")
+  value_1_body_hy String @db.Text @default("Թափանցիկ գործընթացներ և պատասխանատու առաջնորդություն։")
+  value_2_title_en String @default("Execution")
+  value_2_body_en String @db.Text @default("Turning ideas into measurable results.")
+  value_2_title_hy String @default("Կատարում")
+  value_2_body_hy String @db.Text @default("Գաղափարները վերածել չափելի արդյունքների։")
+  value_3_title_en String @default("Collaboration")
+  value_3_body_en String @db.Text @default("Partnerships that multiply impact.")
+  value_3_title_hy String @default("Գործընկերություն")
+  value_3_body_hy String @db.Text @default("Գործընկերություններ, որոնք բազմապատկում են ազդեցությունը։")
+
+  stat_1_value String @default("50+")
+  stat_1_label_en String @default("Colleges")
+  stat_1_label_hy String @default("Քոլեջներ")
+  stat_2_value String @default("120+")
+  stat_2_label_en String @default("Startups")
+  stat_2_label_hy String @default("Ստարտափներ")
+  stat_3_value String @default("300+")
+  stat_3_label_en String @default("Mentors")
+  stat_3_label_hy String @default("Մենթորներ")
+
+  cta_title_en String @default("Partner with StudentBiz")
+  cta_body_en String @db.Text @default("Join the ecosystem and shape the next generation of entrepreneurs.")
+  cta_button_en String @default("Contact Us")
+  cta_title_hy String @default("Դարձեք StudentBiz գործընկեր")
+  cta_body_hy String @db.Text @default("Միացեք էկոհամակարգին և ձևավորեք նոր սերնդի ձեռներեցներին։")
+  cta_button_hy String @default("Կապ մեզ հետ")
+
+  published_at DateTime?
+  updated_at DateTime @updatedAt
+  @@unique([status])
+  @@map("about_page")
+}
+
+model ContactPage {
+  id Int @id @default(autoincrement())
+  status String @default("published")
+
+  hero_title_en String @default("Contact StudentBiz")
+  hero_subtitle_en String @default("Student Business Incubator")
+  hero_desc_en String @db.Text @default("<p>Reach our team for partnerships, student programs, and ecosystem support.</p>")
+
+  hero_title_hy String @default("Կապ StudentBiz-ի հետ")
+  hero_subtitle_hy String @default("Ուսանողական բիզնես ինկուբատոր")
+  hero_desc_hy String @db.Text @default("<p>Կապ հաստատեք մեր թիմի հետ՝ գործընկերության, ծրագրերի և էկոհամակարգային աջակցության համար։</p>")
+
+  contact_title_en String @default("Contact Information")
+  contact_desc_en String @db.Text @default("<p>We respond to inquiries within 1-2 business days.</p>")
+  contact_title_hy String @default("Կոնտակտային տվյալներ")
+  contact_desc_hy String @db.Text @default("<p>Մենք պատասխան տալիս ենք 1-2 աշխատանքային օրվա ընթացքում։</p>")
+
+  address_en String @db.Text @default("<p>12 Marshal Baghramyan Ave, Yerevan, Armenia</p>")
+  address_hy String @db.Text @default("<p>Բաղրամյան պողոտա 12, Երևան, Հայաստան</p>")
+
+  hours_title_en String @default("Office Hours")
+  hours_desc_en String @db.Text @default("<p>Mon–Fri, 09:00–18:00</p>")
+  hours_title_hy String @default("Աշխատանքային ժամեր")
+  hours_desc_hy String @db.Text @default("<p>Երկ–Ուրբ, 09:00–18:00</p>")
+
+  phone_primary String @default("+374 10 000 000")
+  phone_secondary String @default("")
+  email_primary String @default("info@studentbiz.am")
+  email_secondary String @default("")
+
+  map_embed_url String @db.Text @default("")
+  map_link_url String @db.Text @default("")
+
+  hero_cta_primary_label_en String @default("Apply Now")
+  hero_cta_primary_label_hy String @default("Դիմել հիմա")
+  hero_cta_primary_href String @default("/{lang}/apply")
+  hero_cta_secondary_label_en String @default("Newsroom")
+  hero_cta_secondary_label_hy String @default("Նորություններ")
+  hero_cta_secondary_href String @default("/{lang}/news")
+
+  label_phone_en String @default("Phone")
+  label_phone_hy String @default("Հեռախոս")
+  label_email_en String @default("Email")
+  label_email_hy String @default("Էլ․ փոստ")
+  label_address_en String @default("Address")
+  label_address_hy String @default("Հասցե")
+  label_hours_en String @default("Office Hours")
+  label_hours_hy String @default("Աշխատանքային ժամեր")
+  label_map_en String @default("Find us")
+  label_map_hy String @default("Գտնել մեզ")
+  map_link_label_en String @default("Open map")
+  map_link_label_hy String @default("Բացել քարտեզը")
+  map_placeholder_en String @default("Map placeholder")
+  map_placeholder_hy String @default("Քարտեզը հասանելի չէ")
+
+  cta_title_en String @default("Start a partnership")
+  cta_body_en String @db.Text @default("<p>Tell us about your goals and we will connect you with the right team.</p>")
+  cta_button_en String @default("Apply Now")
+  cta_button_href String @default("/{lang}/apply")
+  cta_kicker_en String @default("StudentBiz")
+  cta_title_hy String @default("Սկսել համագործակցություն")
+  cta_body_hy String @db.Text @default("<p>Պատմեք ձեր նպատակների մասին, և մենք կապ կհաստատենք ճիշտ թիմի հետ։</p>")
+  cta_button_hy String @default("Դիմել հիմա")
+  cta_kicker_hy String @default("StudentBiz")
+
+  published_at DateTime?
+  updated_at DateTime @updatedAt
+  @@unique([status])
+  @@map("contact_page")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  action     String   // CREATE, UPDATE, DELETE, LOGIN
+  entity     String   // News, Event, Application, etc.
+  entity_id  Int?
+  admin_id   Int
+  admin_name String
+  details    String   @db.Text
+  created_at DateTime @default(now())
+  @@map("audit_logs")
+}
+
+model SiteConfig {
+  id           Int      @id @default(autoincrement())
+  site_name    String   @default("StudentBiz")
+  logo_url     String   @default("")
+  logo_urls    Json?
+  navbar_config Json?
+  footer_config Json?
+  contact_email String  @default("info@studentbiz.am")
+  social_links Json     // { facebook: "", instagram: "", linkedin: "" }
+  analytics_id String   @default("")
+  is_maintenance Boolean @default(false)
+  updated_at   DateTime @updatedAt
+  @@map("site_config")
+}

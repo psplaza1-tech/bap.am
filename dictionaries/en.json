@@ -1,0 +1,682 @@
+{
+  "nav": {
+    "news": "News",
+    "events": "Events",
+    "gallery": "Gallery",
+    "apply": "Apply Now",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "Students & Colleges Ecosystem",
+    "title_start": "Build Your",
+    "title_end": "Future Business",
+    "desc": "Join Armenia's largest student business community. Get funding, mentorship, and grow your startup.",
+    "cta_primary": "Apply Now",
+    "cta_secondary": "Learn More",
+    "stats_colleges": "Colleges",
+    "stats_startups": "Startups",
+    "stats_opps": "Opportunities",
+    "slider_caption": "Moments of Success",
+    "slider_sub": "Gallery"
+  },
+  "events": {
+    "title": "Calendar",
+    "subtitle": "Events & Meetings",
+    "today": "Today",
+    "empty": "No upcoming events"
+  },
+  "news": {
+    "title": "Latest",
+    "subtitle": "News",
+    "read_more": "Read More",
+    "all_news": "All News",
+    "empty": "No news yet",
+    "categories": {
+      "all": "All",
+      "general": "General",
+      "tech": "Tech",
+      "education": "Education",
+      "business": "Business",
+      "events": "Events"
+    }
+  },
+  "gallery": {
+    "title": "Our",
+    "subtitle": "Gallery",
+    "desc": "Best moments and student achievements.",
+    "view_all": "View All"
+  },
+  "cookie": {
+    "title": "We use cookies",
+    "description": "We use cookies to improve the experience and analyze traffic. You can accept or decline non-essential cookies.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "learn_more": "Privacy Policy"
+  },
+  "policy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: January 29, 2026",
+    "intro": "This policy explains how StudentBiz collects, uses, and protects your information.",
+    "sections": [
+      {
+        "title": "What we collect",
+        "body": "We collect information you provide in forms and basic analytics data to improve the platform."
+      },
+      {
+        "title": "How we use data",
+        "body": "We use data to operate the site, communicate with applicants, and improve services."
+      },
+      {
+        "title": "Cookies",
+        "body": "Cookies help us remember preferences and measure traffic. You can accept or decline non-essential cookies."
+      },
+      {
+        "title": "Your rights",
+        "body": "You can request access or deletion of your data by contacting our team."
+      }
+    ]
+  },
+  "contact": {
+    "labels": {
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Office Hours",
+      "map": "Find us"
+    }
+  },
+  "apply": {
+    "title": "APPLICATION FORM",
+    "subtitle": "Competition: Creation of Student Companies",
+    "success_title": "Thank You!",
+    "success_message": "Your application has been submitted successfully!",
+    "success_info": "We will review your application and contact you shortly",
+    "back_home": "Back to Home",
+    "sections": {
+      "I": "GENERAL INFORMATION",
+      "II": "TEAM COMPOSITION",
+      "III": "IDEA DESCRIPTION",
+      "IV": "MANAGEMENT PLAN",
+      "V": "AGREEMENT"
+    },
+    "labels": {
+      "school_name": "1. Name of Educational Institution",
+      "school_name_ph": "Example: Yerevan High School N1",
+      "address": "2. Address, Region, Community",
+      "mentor_title": "3. Contact Person (Mentor)",
+      "director_title": "4. Head of Institution",
+      "name_ph": "Full Name",
+      "position_ph": "Position",
+      "phone_ph": "Phone",
+      "email_ph": "Email",
+      "school_type": "5. Type of Educational Institution",
+      "student_count": "Number of Students",
+      "company_name": "1. Company Name (Proposed)",
+      "idea_desc": "2. Brief Description of the Idea",
+      "idea_ph": "Describe your business idea...",
+      "direction": "3. Field of Activity",
+      "direction_select": "Select Direction",
+      "direction_other_ph": "Specify Direction",
+      "goals": "4. Goal and Expected Results",
+      "users": "5. Main Users and Beneficiaries",
+      "impact": "6. Expected Impact (Social/Ecological)",
+      "roles_plan": "1. Team Roles and Responsibilities",
+      "action_plan": "2. Preliminary Action Plan (Timeline)",
+      "action_plan_ph": "Example: November - Team formation...",
+      "resources": "3. Necessary Support / Resources",
+      "agreement_text_1": "By this application,",
+      "agreement_text_2": "institution expresses its agreement to participate in the competition and implement the Student Company activities in accordance with the program goals and organizer's terms.",
+      "signature": "Head of Institution (Full Name)",
+      "signature_ph": "Signer's Name",
+      "agree_check": "I Confirm"
+    },
+    "school_types": {
+      "main": "Main School",
+      "high": "High School",
+      "middle": "Secondary School",
+      "vocational": "VET Institution"
+    },
+    "directions": {
+      "production": "Production",
+      "service": "Services",
+      "social": "Social Entrepreneurship",
+      "green": "Green / Ecological",
+      "other": "Other"
+    },
+    "team_table": {
+      "name": "Full Name",
+      "grade": "Grade / Course",
+      "role": "Role in Team",
+      "role_ph": "Ex: Marketer"
+    },
+    "btn": {
+      "add_member": "Add Member",
+      "submit": "Submit Application",
+      "sending": "Sending..."
+    },
+    "word_count": "words"
+  },
+  "admin": {
+    "sidebar": {
+      "title_main": "Menu",
+      "title_settings": "Settings",
+      "dashboard": "Dashboard",
+      "applications": "Applications",
+      "events": "Events",
+      "news": "News",
+      "gallery": "Gallery",
+      "users": "Users",
+      "logs": "Logs",
+      "settings": "Site Settings",
+      "logout": "Logout",
+      "role": "Administrator",
+      "sub_role": "Super User",
+      "about": "About Us",
+      "contact": "Contact"
+    },
+    "topbar": {
+      "title": "Admin Panel",
+      "subtitle": "Professional Management System",
+      "welcome": "Welcome Admin"
+    },
+    "dashboard": {
+      "title": "Overview",
+      "subtitle": "Welcome to StudentBiz Control Panel",
+      "stats": {
+        "apps": "Total Applications",
+        "events": "Events",
+        "news": "News",
+        "media": "Media Files"
+      },
+      "labels": {
+        "new_this_week": "new this week",
+        "pending": "pending",
+        "upcoming": "upcoming",
+        "no_change": "No new this week"
+      },
+      "recent_activity": "Recent Activity",
+      "last_activity": "Last activity",
+      "no_activity": "No recent activity",
+      "quick_actions": "Quick Actions",
+      "actions": {
+        "report": "Generate Report"
+      },
+      "quick": {
+        "create_news": "Create News",
+        "create_news_sub": "Write new article",
+        "upload_gallery": "Upload Gallery",
+        "upload_gallery_sub": "Add media files",
+        "applications": "Applications",
+        "applications_sub": "Pending review",
+        "events": "Events",
+        "events_sub": "Manage calendar",
+        "logs": "Logs",
+        "logs_sub": "Audit history",
+        "manage_users": "Manage Users",
+        "manage_users_sub": "Access control",
+        "settings": "Settings",
+        "settings_sub": "Configure system",
+        "about": "About Us",
+        "about_sub": "Edit About page",
+        "contact": "Contact",
+        "contact_sub": "Edit Contact page"
+      },
+      "system": {
+        "status_label": "System Status",
+        "status_ok": "All Systems Operational",
+        "last_activity": "Last Activity",
+        "performance": "Performance",
+        "uptime": "99% Uptime"
+      },
+      "new_apps": "New Applications",
+      "all_apps_link": "View All",
+      "no_new_apps": "No new applications",
+      "upcoming_events": "Upcoming Events",
+      "no_events": "No upcoming events",
+      "manage_calendar": "Manage Calendar",
+      "new_badge": "NEW"
+    },
+    "users": {
+      "title": "Administrators",
+      "subtitle": "Manage access to the admin panel",
+      "current_users": "Current users",
+      "role_label": "Administrator",
+      "new_admin": "New admin",
+      "username_label": "Username",
+      "username_ph": "admin_name",
+      "password_label": "Password",
+      "create_btn": "Create account",
+      "save_btn": "Save",
+      "avatar_label": "Avatar",
+      "permissions_title": "Permissions",
+      "roles": {
+        "super_admin": "Super Admin",
+        "news_creator": "News creator",
+        "events_manager": "Events manager",
+        "gallery_manager": "Gallery manager",
+        "applications_manager": "Applications manager",
+        "content_manager": "Pages editor",
+        "settings_manager": "Settings manager",
+        "viewer_logs": "Logs viewer"
+      },
+      "permissions": {
+        "manage_users": "Manage users",
+        "manage_settings": "Manage settings",
+        "manage_news": "Manage news",
+        "manage_events": "Manage events",
+        "manage_gallery": "Manage gallery",
+        "manage_applications": "Manage applications",
+        "manage_pages": "Manage pages (About/Contact)",
+        "view_logs": "View logs"
+      },
+      "validation_error": "Username must be 3+ chars and password 6+ chars",
+      "create_success": "User created",
+      "create_error": "Create failed",
+      "save_success": "Changes saved",
+      "save_error": "Save failed",
+      "delete_success": "User deleted",
+      "delete_error": "Delete failed",
+      "confirm_delete": "Delete this user?"
+    },
+    "logs": {
+      "title": "Audit Logs",
+      "subtitle": "Track changes in the system",
+      "empty": "No logs yet",
+      "columns": {
+        "action": "Action",
+        "entity": "Entity",
+        "admin": "Admin",
+        "details": "Details",
+        "date": "Date"
+      }
+    },
+    "applications": {
+      "title": "All Applications",
+      "subtitle": "Manage incoming student applications",
+      "search_ph": "Search by name, email, or college...",
+      "found": "Found",
+      "filters": {
+        "all": "All",
+        "approved": "Approved",
+        "pending": "Pending"
+      },
+      "table": {
+        "id": "ID",
+        "status": "Status",
+        "candidate": "Candidate",
+        "institution": "Institution",
+        "actions": "Actions",
+        "view": "View",
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "status": {
+        "approved": "Approved",
+        "pending": "Pending"
+      },
+      "empty": "No data found",
+      "modal": {
+        "idea": "Business Idea",
+        "mentor": "Mentor",
+        "director": "Director",
+        "team": "Team",
+        "plan": "Action Plan",
+        "roles": "Roles",
+        "resources": "Resources",
+        "agreement": "Agreement",
+        "signed": "Signed",
+        "not_signed": "Not Signed",
+        "approve_btn": "Approve Application",
+        "cancel_btn": "Cancel Approval"
+      }
+    },
+    "events": {
+      "title": "Events",
+      "subtitle": "Manage event calendar",
+      "add_btn": "Add Event",
+      "empty": "No events yet",
+      "modal": {
+        "title": "New Event",
+        "name_label": "Title",
+        "name_ph": "Ex: Investor Meeting",
+        "date_label": "Date",
+        "type_label": "Type",
+        "create_btn": "Create"
+      }
+    },
+    "news": {
+      "title": "News",
+      "subtitle": "Manage publications and updates",
+      "search_ph": "Search news...",
+      "sort_new": "Newest first",
+      "sort_old": "Oldest first",
+      "create_btn": "Create",
+      "published": "Published",
+      "empty": "No news found",
+      "modal": {
+        "title": "New Publication",
+        "subtitle": "Fill in the details to create news",
+        "headline_label": "Headline",
+        "headline_ph": "Enter headline...",
+        "date_label": "Publication Date",
+        "cover_label": "Cover Image",
+        "click_upload": "Click to upload",
+        "change": "Change",
+        "content_label": "Content",
+        "content_ph": "News content...",
+        "submit_btn": "Publish",
+        "submitting": "Publishing..."
+      }
+    },
+    "gallery": {
+      "upload_title": "Upload",
+      "upload_desc": "Create a new album or add media (photo/video).",
+      "album_name_label": "Album Name",
+      "album_name_ph": "Ex: Graduation 2025",
+      "files_label": "Files",
+      "select_files": "Select files",
+      "drag_drop": "or drag and drop here",
+      "publish_btn": "Publish Album",
+      "library_title": "Media Library",
+      "albums_count": "albums",
+      "items_count": "items",
+      "empty_title": "Gallery is empty",
+      "empty_desc": "Upload your first photos or videos",
+      "page_title": "Gallery Management",
+      "page_subtitle": "Manage albums, photos, and videos with full control.",
+      "page_kicker": "Media Control",
+      "search_placeholder": "Search albums...",
+      "filter_all": "All",
+      "filter_photos": "Photos",
+      "filter_videos": "Videos",
+      "stat_albums": "Albums",
+      "stat_items": "Items",
+      "clear_btn": "Clear selection",
+      "empty_filtered": "No albums match your search.",
+      "name_required": "Please enter album name",
+      "files_required": "Please select files",
+      "upload_success": "Album created successfully",
+      "upload_error": "Failed to create album",
+      "upload_failed": "Upload failed",
+      "selected_label": "Selected",
+      "formats_label": "Images & video (JPG, PNG, MP4)",
+      "drop_here": "Drop files here",
+      "add_more": "Add more"
+    },
+    "settings": {
+      "title": "Homepage Settings",
+      "hero_en": "Hero Section (EN)",
+      "hero_hy": "Hero Section (HY)",
+      "title_label": "Title",
+      "subtitle_label": "Subtitle",
+      "desc_label": "Description",
+      "stats_title": "Statistics",
+      "hero_badge_label": "Badge text",
+      "cta_title": "Primary CTA",
+      "cta_secondary_title": "Secondary CTA",
+      "cta_primary_label_en": "Primary CTA label (EN)",
+      "cta_primary_label_hy": "Primary CTA label (HY)",
+      "cta_primary_href_label": "Primary CTA link",
+      "cta_secondary_label_en": "Secondary CTA label (EN)",
+      "cta_secondary_label_hy": "Secondary CTA label (HY)",
+      "cta_secondary_href_label": "Secondary CTA link",
+      "slider_title": "Slider (Main Images)",
+      "add_photo": "Add",
+      "save_btn": "Save Changes",
+      "stats_value_ph": "Value",
+      "stats_label_hy_ph": "HY Label",
+      "stats_label_en_ph": "EN Label",
+      "slider_count": "images",
+      "slider_invalid": "Please select an image",
+      "slider_too_large": "File is too large (max 10MB)",
+      "slider_uploaded": "Image uploaded successfully!",
+      "slider_upload_error": "Upload failed",
+      "slider_removed": "Image removed",
+      "slider_uploading": "Uploading...",
+      "slider_hint": "Max 10MB per file. Recommended size: 1920x600px",
+      "validation_required": "Please fill out all required fields",
+      "save_success": "Settings saved successfully!",
+      "save_error": "Save failed",
+      "save_critical": "Critical save error",
+      "saving": "Saving...",
+      "broken": "Broken",
+      "hero_card_title": "Hero card (below slider)",
+      "hero_card_desc": "Small card that appears over the slider image.",
+      "hero_card_title_label": "Card title",
+      "hero_card_subtitle_label": "Card subtitle",
+      "hero_card_logo_label": "Card logo",
+      "hero_card_logo_hint": "Recommended size: 256x256. Formats: PNG, JPG, SVG.",
+      "hero_card_logo_invalid": "Please select an image",
+      "hero_card_logo_too_large": "File is too large (max 5MB)",
+      "hero_card_logo_uploading": "Uploading...",
+      "hero_card_logo_upload": "Upload logo",
+      "hero_card_logo_uploaded": "Logo uploaded",
+      "hero_card_logo_error": "Logo upload failed",
+      "hero_card_logo_removed": "Logo removed",
+      "hero_card_logo_remove": "Remove"
+    },
+    "about": {
+      "title": "About Us",
+      "subtitle": "Manage About page content",
+      "open_en": "Open EN Page",
+      "open_hy": "Open HY Page",
+      "save": "Save Changes",
+      "hero": "Hero",
+      "story": "Story",
+      "mission": "Mission",
+      "vision": "Vision",
+      "values": "Values",
+      "stats": "Stats",
+      "cta": "Call to Action",
+      "en": "English",
+      "hy": "Armenian",
+      "save_draft": "Save Draft",
+      "publish": "Publish",
+      "preview": "Preview"
+    },
+    "contact": {
+      "title": "Contact",
+      "subtitle": "Manage Contact page details",
+      "open_en": "Open EN Page",
+      "open_hy": "Open HY Page",
+      "hero": "Hero",
+      "contact": "Contact Info",
+      "address": "Address",
+      "hours": "Office Hours",
+      "direct": "Direct Contacts",
+      "map": "Map Embed",
+      "cta": "Call to Action",
+      "en": "English",
+      "hy": "Armenian",
+      "save_draft": "Save Draft",
+      "publish": "Publish",
+      "preview": "Preview",
+      "phone_primary": "Primary phone",
+      "phone_secondary": "Secondary phone",
+      "email_primary": "Primary email",
+      "email_secondary": "Secondary email",
+      "map_placeholder": "Paste Google Maps embed URL",
+      "hero_cta": "Hero CTAs",
+      "labels": "Labels",
+      "map_link": "Map link URL",
+      "map_link_label_en": "Map link label (EN)",
+      "map_link_label_hy": "Map link label (HY)",
+      "map_placeholder_en": "Map placeholder (EN)",
+      "map_placeholder_hy": "Map placeholder (HY)",
+      "hero_primary_label_en": "Primary button label (EN)",
+      "hero_primary_label_hy": "Primary button label (HY)",
+      "hero_secondary_label_en": "Secondary button label (EN)",
+      "hero_secondary_label_hy": "Secondary button label (HY)",
+      "hero_primary_href": "Primary button link",
+      "hero_secondary_href": "Secondary button link",
+      "label_phone_en": "Phone label (EN)",
+      "label_phone_hy": "Phone label (HY)",
+      "label_email_en": "Email label (EN)",
+      "label_email_hy": "Email label (HY)",
+      "label_address_en": "Address label (EN)",
+      "label_address_hy": "Address label (HY)",
+      "label_hours_en": "Hours label (EN)",
+      "label_hours_hy": "Hours label (HY)",
+      "label_map_en": "Map label (EN)",
+      "label_map_hy": "Map label (HY)",
+      "cta_kicker_en": "CTA kicker (EN)",
+      "cta_kicker_hy": "CTA kicker (HY)",
+      "cta_button_href": "CTA button link"
+    },
+    "settings_hub": {
+      "title": "Site Settings",
+      "subtitle": "Manage settings by sections.",
+      "cards": {
+        "home": {
+          "title": "Homepage",
+          "desc": "Hero, stats, slider and content."
+        },
+        "branding": {
+          "title": "Branding",
+          "desc": "Logos and visual assets."
+        },
+        "navbar": {
+          "title": "Navbar",
+          "desc": "Navigation structure and style."
+        },
+        "footer": {
+          "title": "Footer",
+          "desc": "Contacts and social links."
+        },
+        "about": {
+          "title": "About",
+          "desc": "Edit About page content."
+        },
+        "contact": {
+          "title": "Contact",
+          "desc": "Edit Contact page details."
+        },
+        "advanced": {
+          "title": "Site & Analytics",
+          "desc": "Email, analytics, maintenance."
+        },
+        "policy": {
+          "title": "Policies",
+          "desc": "Policy pages and legal text."
+        },
+        "locales": {
+          "title": "Languages",
+          "desc": "EN/HY content and localization."
+        }
+      }
+    },
+    "settings_branding": {
+      "title": "Branding",
+      "subtitle": "Upload and manage logos.",
+      "logos_title": "Logos",
+      "logos_help": "Upload up to 3 logos.",
+      "max_logos": "Maximum 3 logos",
+      "invalid_image": "Please select an image",
+      "file_too_large": "File is too large (max 5MB)",
+      "upload_success": "Logo uploaded",
+      "upload_error": "Logo upload failed",
+      "remove_success": "Logo removed",
+      "size_hint": "Recommended size: 512×512px. Formats: PNG, JPG, SVG.",
+      "uploading": "Uploading...",
+      "add": "Add",
+      "save": "Save branding",
+      "saving": "Saving...",
+      "saved": "Branding saved",
+      "save_error": "Save failed",
+      "broken": "Broken"
+    },
+    "settings_navbar": {
+      "title": "Navbar",
+      "subtitle": "Navigation settings and preview.",
+      "preview": "Preview",
+      "links_title": "Links",
+      "cta_title": "CTA button",
+      "label_en": "Label EN",
+      "label_hy": "Label HY",
+      "href_label": "Link URL",
+      "enabled": "Enabled",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "save": "Save navbar",
+      "saving": "Saving...",
+      "saved": "Navbar updated",
+      "save_error": "Save failed"
+    },
+    "settings_footer": {
+      "title": "Footer",
+      "subtitle": "Footer settings and preview.",
+      "preview": "Preview",
+      "contact_email_label": "Contact email",
+      "contact_email_placeholder": "info@example.com",
+      "social_title": "Social links",
+      "social_facebook_placeholder": "Facebook URL",
+      "social_instagram_placeholder": "Instagram URL",
+      "social_linkedin_placeholder": "LinkedIn URL",
+      "intro_en_label": "Intro (EN)",
+      "intro_hy_label": "Intro (HY)",
+      "contacts_title": "Contact blocks",
+      "value_en_label": "Value EN",
+      "value_hy_label": "Value HY",
+      "legal_title": "Legal & policy",
+      "legal_links_title": "Footer links",
+      "add_link": "Add link",
+      "remove_link": "Remove",
+      "copyright_en_label": "Copyright (EN)",
+      "copyright_hy_label": "Copyright (HY)",
+      "columns_title": "Columns & links",
+      "label_en": "Title EN",
+      "label_hy": "Title HY",
+      "href_label": "Link URL",
+      "enabled": "Enabled",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "save": "Save footer",
+      "saving": "Saving...",
+      "saved": "Footer updated",
+      "save_error": "Save failed"
+    },
+    "settings_advanced": {
+      "title": "Global settings",
+      "subtitle": "Manage core site parameters",
+      "basic_title": "Basic information",
+      "logo_label": "Logo",
+      "upload_logo": "Upload logo",
+      "uploading": "Uploading...",
+      "logo_formats": "PNG, JPG, SVG",
+      "site_name_label": "Site name",
+      "contact_email_label": "Contact email",
+      "analytics_title": "Analytics & Status",
+      "analytics_id_label": "Google Analytics ID",
+      "maintenance_title": "Maintenance mode",
+      "maintenance_desc": "Hide the site from visitors",
+      "socials_title": "Social networks",
+      "facebook_label": "Facebook",
+      "instagram_label": "Instagram",
+      "linkedin_label": "LinkedIn",
+      "facebook_placeholder": "https://facebook.com/...",
+      "instagram_placeholder": "https://instagram.com/...",
+      "linkedin_placeholder": "https://linkedin.com/...",
+      "logo_invalid": "Please choose a valid image file",
+      "logo_upload_error": "Logo upload failed",
+      "save_btn": "Save global settings"
+    },
+    "settings_locales": {
+      "title": "Languages",
+      "subtitle": "EN/HY content and interface translations.",
+      "dicts_title": "Dictionaries",
+      "dicts_desc": "Translations are currently stored in project dictionaries. If you want to edit them via the admin panel, let me know and I will add an editor."
+    },
+    "settings_policy": {
+      "title": "Policies",
+      "subtitle": "Manage privacy policy and legal text.",
+      "page_title": "Policy page",
+      "page_desc": "The policy page is currently static. If you need it editable from the admin panel, let me know and I will add an editor.",
+      "open_btn": "Open policy"
+    }
+  },
+  "footer": {
+    "desc": "Platform connecting students, colleges, and businesses to build Armenia's future.",
+    "rights": "All rights reserved."
+  }
+}
