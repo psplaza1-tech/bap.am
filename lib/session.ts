@@ -43,10 +43,12 @@ export async function encrypt(payload: SessionPayload): Promise<string> {
     return await new SignJWT(payload)
       .setProtectedHeader({ alg: 'HS256' })
       .setIssuedAt()
-      .setExpirationTime('24h') // Сессия живет 24 часа
+      .setExpirationTime('24h')
       .sign(KEY)
   } catch (error) {
-    console.error('❌ Encryption error:', error)
+    if (process.env.NODE_ENV === 'development') {
+      console.error('❌ Encryption error:', error)
+    }
     throw new Error('Failed to create session token')
   }
 }
@@ -78,7 +80,7 @@ export async function decrypt(session: string | undefined = ''): Promise<Session
  * ✅ Создать сессию и установить куку
  */
 export async function createSession(userId: string, role?: string): Promise<void> {
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 часа
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
   const session = await encrypt({ userId, expiresAt, role })
 
   const cookieStore = await cookies()
@@ -88,10 +90,12 @@ export async function createSession(userId: string, role?: string): Promise<void
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict',
     path: '/',
-    maxAge: 24 * 60 * 60, // 24 часа в секундах
+    maxAge: 24 * 60 * 60,
   })
 
-  console.log(`✅ Session created for user ${userId}`)
+  if (process.env.NODE_ENV === 'development') {
+    console.log(`✅ Session created for user ${userId}`)
+  }
 }
 
 /**
@@ -108,14 +112,15 @@ export async function getSession(): Promise<SessionPayload | null> {
 
     const session = await decrypt(sessionCookie)
     
-    // Если сессия истекла или невалидна
     if (!session?.userId) {
       return null
     }
 
     return session
   } catch (error) {
-    console.error('❌ Error retrieving session:', error)
+    if (process.env.NODE_ENV === 'development') {
+      console.error('❌ Error retrieving session:', error)
+    }
     return null
   }
 }
@@ -127,8 +132,9 @@ export async function logout(): Promise<void> {
   try {
     const cookieStore = await cookies()
     cookieStore.delete('admin_session')
-    console.log('✅ User logged out')
-  } catch (error) {
+    if (process.env.NODE_ENV === 'development') {
+      console.log('✅ User logged out')
+    }  } catch (error) {
     console.error('❌ Error during logout:', error)
   }
 }

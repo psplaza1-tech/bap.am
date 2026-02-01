@@ -149,7 +149,7 @@ export async function createEvent(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/events')
-    revalidateTag('events', 'page')
+    revalidateTag('events')
     return { success: true }
   } catch (error: unknown) {
     console.error("Create Event Error:", error)
@@ -167,7 +167,7 @@ export async function deleteEvent(id: number) {
     }
     revalidatePath('/')
     revalidatePath('/admin/events')
-    revalidateTag('events', 'page')
+    revalidateTag('events')
     return { success: true }
   } catch (error) {
     console.error("Delete Event Error:", error)
@@ -216,7 +216,7 @@ export async function createNews(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news', 'page')
+    revalidateTag('news')
     return { success: true }
   } catch (error: unknown) {
     console.error("Create News Error:", error)
@@ -287,7 +287,7 @@ export async function updateNews(id: number, formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news', 'page')
+    revalidateTag('news')
     return { success: true }
   } catch (error: unknown) {
     console.error("Update News Error:", error)
@@ -305,7 +305,7 @@ export async function deleteNews(id: number) {
     }
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news', 'page')
+    revalidateTag('news')
     return { success: true }
   } catch (error) {
     console.error("Delete News Error:", error)
@@ -395,7 +395,7 @@ export async function createGallery(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/gallery')
-    revalidateTag('gallery', 'page')
+    revalidateTag('gallery')
     return { success: true }
   } catch (error: unknown) {
     console.error("Create Gallery Error:", error)
@@ -410,7 +410,7 @@ export async function deleteGallery(id: number) {
     await prisma.gallery.delete({ where: { id } })
     revalidatePath('/')
     revalidatePath('/admin/gallery')
-    revalidateTag('gallery', 'page')
+    revalidateTag('gallery')
     return { success: true }
   } catch {
     return { success: false }
@@ -568,7 +568,7 @@ export async function updateHomeSettings(formData: FormData) {
       revalidatePath('/admin/settings')
       revalidatePath('/en')
       revalidatePath('/hy')
-      revalidateTag('home-settings', 'page')
+      revalidateTag('home-settings')
       console.log('✅ [Settings] Cache revalidated')
     } catch (rvError) {
       console.warn('⚠️ [Settings] revalidatePath failed:', rvError)
@@ -824,7 +824,7 @@ export async function updateSiteConfig(formData: FormData) {
     revalidatePath('/')
     revalidatePath('/en')
     revalidatePath('/hy')
-    revalidateTag('site-config', 'page')
+    revalidateTag('site-config')
     return { success: true }
   } catch {
     return { success: false, error: 'Ошибка сервера' }

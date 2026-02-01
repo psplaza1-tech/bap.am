@@ -80,7 +80,9 @@ export default function HeroSection({
                 }
             }
         } catch (error) {
-            console.log('Slider images parse fallback:', error)
+            if (process.env.NODE_ENV === 'development') {
+                console.log('Slider images parse fallback:', error)
+            }
             images = []
         }
 

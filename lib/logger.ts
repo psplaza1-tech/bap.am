@@ -18,7 +18,7 @@ export async function recordAction(
         let adminId = adminIdOverride || 0
         let adminName = 'System'
 
-        if (session) {
+        if (process.env.NODE_ENV === 'development') {
             try {
                 const admin = await prisma.admin.findUnique({
                     where: { id: parseInt(session.userId) }
@@ -30,15 +30,26 @@ export async function recordAction(
             } catch (err) {
                 console.warn('Could not fetch admin info for logging:', err)
             }
+        } else {
+            try {
+                const admin = await prisma.admin.findUnique({
+                    where: { id: parseInt(session.userId) }
+                })
+                if (admin) {
+                    adminId = admin.id
+                    adminName = admin.username
+                }
+            } catch { }
         }
 
-        // Дополнительная логика для критических действий
-        if (action === 'ERROR') {
-            console.error(`🔴 [AUDIT] ${entity}: ${details}`)
-        } else if (action === 'DELETE') {
-            console.warn(`🟡 [AUDIT] DELETE ${entity}#${entityId}: ${details}`)
-        } else {
-            console.log(`✅ [AUDIT] ${action} ${entity}: ${details}`)
+        if (process.env.NODE_ENV === 'development') {
+            if (action === 'ERROR') {
+                console.error(`🔴 [AUDIT] ${entity}: ${details}`)
+            } else if (action === 'DELETE') {
+                console.warn(`🟡 [AUDIT] DELETE ${entity}#${entityId}: ${details}`)
+            } else {
+                console.log(`✅ [AUDIT] ${action} ${entity}: ${details}`)
+            }
         }
 
         // Записываем в БД
@@ -53,8 +64,9 @@ export async function recordAction(
             }
         })
     } catch (error) {
-        // Не бросаем ошибку - логирование не должно ломать приложение
-        console.error('❌ Failed to record audit log:', error)
+        if (process.env.NODE_ENV === 'development') {
+            console.error('❌ Failed to record audit log:', error)
+        }
     }
 }
 

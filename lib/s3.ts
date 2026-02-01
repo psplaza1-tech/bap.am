@@ -33,7 +33,9 @@ export async function uploadToS3(file: File, folder: string) {
     // Убедись, что S3_PUBLIC_URL задан в .env без слеша на конце
     return `${process.env.S3_PUBLIC_URL}/${key}`
   } catch (e) {
-    console.error("S3 Upload Error:", e)
+    if (process.env.NODE_ENV === 'development') {
+      console.error("S3 Upload Error:", e)
+    }
     throw new Error("Не удалось загрузить файл в облако")
   }
 }

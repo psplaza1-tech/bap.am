@@ -96,7 +96,9 @@ function normalizeImageSource(src: string | null | undefined): ValidationResult 
       try {
         new URL(normalizedUrl)
       } catch {
-        console.error('Invalid URL:', normalizedUrl)
+        if (process.env.NODE_ENV === 'development') {
+          console.error('Invalid URL:', normalizedUrl)
+        }
         return { finalSrc: null, errorReason: 'Invalid URL format', isEmpty: false }
       }
     }
@@ -104,13 +106,17 @@ function normalizeImageSource(src: string | null | undefined): ValidationResult 
     const ext = normalizedUrl.split('?')[0].split('.').pop()?.toLowerCase()
     const validExts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'avif']
     if (ext && !validExts.includes(ext)) {
-      console.warn('Unsupported image format:', ext)
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Unsupported image format:', ext)
+      }
       return { finalSrc: null, errorReason: `Unsupported format: .${ext}`, isEmpty: false }
     }
 
     return { finalSrc: normalizedUrl, errorReason: null, isEmpty: false }
   } catch (error) {
-    console.error('RobustImage URL processing error:', error)
+    if (process.env.NODE_ENV === 'development') {
+      console.error('RobustImage URL processing error:', error)
+    }
     return { finalSrc: null, errorReason: 'Processing error', isEmpty: false }
   }
 }

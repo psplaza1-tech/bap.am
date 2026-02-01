@@ -68,15 +68,18 @@ export async function middleware(request: NextRequest) {
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         path: '/',
-        maxAge: 60 * 60 * 24 * 30 // 30 дней
+        maxAge: 60 * 60 * 24 * 30
       })
-      console.log(`🔓 [ADMIN] Gatekeeper opened from IP: ${clientIp}`)
+      if (process.env.NODE_ENV === 'development') {
+        console.log(`🔓 [ADMIN] Gatekeeper opened from IP: ${clientIp}`)
+      }
       return response
     }
 
-    // ❌ Если нет пропуска на остальные админ страницы -> 404 (делаем вид, что админки не существует)
     if (!hasGatekeeperPass) {
-      console.warn(`⚠️ [SECURITY] Unauthorized admin access attempt from IP: ${clientIp}`)
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(`⚠️ [SECURITY] Unauthorized admin access attempt from IP: ${clientIp}`)
+      }
       return NextResponse.rewrite(new URL('/404', request.url))
     }
 
