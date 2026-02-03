@@ -1,5 +1,5 @@
 import 'server-only'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { SignJWT, jwtVerify } from 'jose'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 
@@ -21,6 +21,20 @@ if (SECRET_KEY && process.env.NODE_ENV === 'production' && SECRET_KEY.length < 3
 const KEY = new TextEncoder().encode(
   SECRET_KEY || 'dev-secret-key-do-not-use-in-prod-min32chars-here'
 )
+
+async function shouldUseSecureCookies(): Promise<boolean> {
+  // In dev we intentionally keep cookies non-secure so localhost/http works.
+  if (process.env.NODE_ENV !== 'production') return false
+
+  try {
+    // Works behind reverse proxies too.
+    const proto = (await headers()).get('x-forwarded-proto') || ''
+    return proto === 'https'
+  } catch {
+    // headers() can throw outside a request context; be conservative.
+    return false
+  }
+}
 
 // ==========================================
 // TYPES
@@ -84,10 +98,11 @@ export async function createSession(userId: string, role?: string): Promise<void
   const session = await encrypt({ userId, expiresAt, role })
 
   const cookieStore = await cookies()
+  const secure = await shouldUseSecureCookies()
 
   cookieStore.set('admin_session', session, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure,
     sameSite: 'strict',
     path: '/',
     maxAge: 24 * 60 * 60,

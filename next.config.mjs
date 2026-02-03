@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Оптимизация производительности
-  swcMinify: true,
   compress: true,
   
   // Изображения
@@ -115,15 +114,7 @@ const nextConfig = {
   },
 
   // Перенаправления
-  async redirects() {
-    return [
-      {
-        source: '/admin',
-        destination: '/admin/login',
-        permanent: false,
-      },
-    ]
-  },
+  // Redirects handled by middleware/auth logic (do not force /admin -> /admin/login here).
 };
 
 export default nextConfig;

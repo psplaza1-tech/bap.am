@@ -51,21 +51,21 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl)
     }
 
-    if (pathname === '/admin/login') {
-      return NextResponse.next()
-    }
-
-    const hasGatekeeperPass = request.cookies.get('admin_gatekeeper')
     const secretKey = process.env.ADMIN_ACCESS_KEY
     const queryKey = request.nextUrl.searchParams.get('key')
+    const isHttps =
+      request.nextUrl.protocol === 'https:' ||
+      request.headers.get('x-forwarded-proto') === 'https'
     const clientIp = getClientIp(request)
 
     // ✅ Если введен валидный секретный ключ -> пускаем и ставим куку
     if (queryKey === secretKey && secretKey) {
-      const response = NextResponse.redirect(new URL('/admin/login', request.url))
+      const cleanUrl = request.nextUrl.clone()
+      cleanUrl.searchParams.delete('key')
+      const response = NextResponse.redirect(cleanUrl)
       response.cookies.set('admin_gatekeeper', 'true', {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
+        secure: isHttps,
         sameSite: 'strict',
         path: '/',
         maxAge: 60 * 60 * 24 * 30
@@ -76,12 +76,12 @@ export async function middleware(request: NextRequest) {
       return response
     }
 
-    if (!hasGatekeeperPass) {
-      if (process.env.NODE_ENV === 'development') {
-        console.warn(`⚠️ [SECURITY] Unauthorized admin access attempt from IP: ${clientIp}`)
-      }
-      return NextResponse.rewrite(new URL('/404', request.url))
+    // Allow login page even without the gatekeeper cookie (reliability > stealth).
+    // Security is still enforced by the admin session + username/password.
+    if (pathname === '/admin/login') {
+      return NextResponse.next()
     }
+    
 
     // 🔐 Проверяем КРИПТОГРАФИЧЕСКУЮ сессию для остальных админ страниц (кроме логина)
     const cookie = request.cookies.get('admin_session')?.value

@@ -18,28 +18,23 @@ export async function recordAction(
         let adminId = adminIdOverride || 0
         let adminName = 'System'
 
-        if (process.env.NODE_ENV === 'development') {
+        const sessionAdminId = session?.userId ? Number(session.userId) : 0
+        const canResolveFromSession = !adminIdOverride && Number.isFinite(sessionAdminId) && sessionAdminId > 0
+
+        if (canResolveFromSession) {
             try {
                 const admin = await prisma.admin.findUnique({
-                    where: { id: parseInt(session.userId) }
+                    where: { id: sessionAdminId }
                 })
                 if (admin) {
                     adminId = admin.id
                     adminName = admin.username
                 }
             } catch (err) {
-                console.warn('Could not fetch admin info for logging:', err)
-            }
-        } else {
-            try {
-                const admin = await prisma.admin.findUnique({
-                    where: { id: parseInt(session.userId) }
-                })
-                if (admin) {
-                    adminId = admin.id
-                    adminName = admin.username
+                if (process.env.NODE_ENV === 'development') {
+                    console.warn('Could not fetch admin info for logging:', err)
                 }
-            } catch { }
+            }
         }
 
         if (process.env.NODE_ENV === 'development') {

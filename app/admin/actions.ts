@@ -18,6 +18,61 @@ import { ADMIN_PERMISSION_LIST, getPresetPermissions, isSuperAdmin, normalizePer
 // --- КОНСТАНТЫ ---
 const UPLOAD_DIR = 'uploads' // Папка внутри public
 const PUBLIC_DIR = 'public'  // Корневая публичная папка
+// Next.js 16 requires a cacheLife profile (or "max") for revalidateTag.
+const CACHE_PROFILE = 'default'
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024 // 15MB
+const ALLOWED_UPLOAD_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+
+function sanitizeUploadFolder(folder: string): string {
+  const cleaned = (folder || '').toLowerCase().replace(/[^a-z0-9_-]/g, '')
+  return cleaned.length > 0 ? cleaned.slice(0, 32) : 'misc'
+}
+
+function sniffImageExt(buffer: Buffer): 'jpg' | 'png' | 'webp' | 'gif' | null {
+  // JPEG: FF D8 FF
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'jpg'
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47 &&
+    buffer[4] === 0x0d &&
+    buffer[5] === 0x0a &&
+    buffer[6] === 0x1a &&
+    buffer[7] === 0x0a
+  ) {
+    return 'png'
+  }
+  // GIF: GIF87a / GIF89a
+  if (
+    buffer.length >= 6 &&
+    buffer[0] === 0x47 &&
+    buffer[1] === 0x49 &&
+    buffer[2] === 0x46 &&
+    buffer[3] === 0x38 &&
+    (buffer[4] === 0x37 || buffer[4] === 0x39) &&
+    buffer[5] === 0x61
+  ) {
+    return 'gif'
+  }
+  // WEBP: RIFF....WEBP
+  if (
+    buffer.length >= 12 &&
+    buffer[0] === 0x52 &&
+    buffer[1] === 0x49 &&
+    buffer[2] === 0x46 &&
+    buffer[3] === 0x46 &&
+    buffer[8] === 0x57 &&
+    buffer[9] === 0x45 &&
+    buffer[10] === 0x42 &&
+    buffer[11] === 0x50
+  ) {
+    return 'webp'
+  }
+  return null
+}
 
 // --- ПОМОЩНИК: УМНАЯ ЛОКАЛЬНАЯ ЗАГРУЗКА ---
 /**
@@ -30,19 +85,30 @@ async function uploadLocal(file: File, folder: string): Promise<string | null> {
     if (!file || file.size === 0 || file.name === 'undefined') {
       return null
     }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return null
+    }
+    if (file.type && !ALLOWED_UPLOAD_MIME.has(file.type)) {
+      return null
+    }
 
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
+    const ext = sniffImageExt(buffer)
+    if (!ext) {
+      return null
+    }
+
+    const safeFolder = sanitizeUploadFolder(folder)
 
     // 2. Генерация безопасного имени (timestamp + random + очистка имени)
     // Оставляем только латиницу, цифры, точки и дефисы
     const timestamp = Date.now()
     const randomSuffix = Math.round(Math.random() * 1e4)
-    const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_')
-    const filename = `${timestamp}_${randomSuffix}_${safeName}`
+    const filename = `${timestamp}_${randomSuffix}.${ext}`
 
     // 3. Абсолютный путь (для работы везде: Windows, Linux, Vercel, Docker)
-    const relativeFolder = path.join(UPLOAD_DIR, folder)
+    const relativeFolder = path.join(UPLOAD_DIR, safeFolder)
     const absoluteFolder = path.join(process.cwd(), PUBLIC_DIR, relativeFolder)
 
     // 4. Создаем папку рекурсивно, если нет
@@ -54,10 +120,12 @@ async function uploadLocal(file: File, folder: string): Promise<string | null> {
     const filePath = path.join(absoluteFolder, filename)
     await writeFile(filePath, buffer)
 
-    console.log(`✅ [Upload] Saved: ${filename}`)
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[Upload] Saved: ${filename}`)
+    }
 
     // 6. Возвращаем URL для браузера (всегда прямые слеши)
-    return `/${UPLOAD_DIR}/${folder}/${filename}`
+    return `/${UPLOAD_DIR}/${safeFolder}/${filename}`
   } catch (error) {
     console.error(`❌ [Upload Error] Folder: ${folder}`, error)
     return null
@@ -149,7 +217,7 @@ export async function createEvent(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/events')
-    revalidateTag('events')
+    revalidateTag('events', CACHE_PROFILE)
     return { success: true }
   } catch (error: unknown) {
     console.error("Create Event Error:", error)
@@ -167,7 +235,7 @@ export async function deleteEvent(id: number) {
     }
     revalidatePath('/')
     revalidatePath('/admin/events')
-    revalidateTag('events')
+    revalidateTag('events', CACHE_PROFILE)
     return { success: true }
   } catch (error) {
     console.error("Delete Event Error:", error)
@@ -216,7 +284,7 @@ export async function createNews(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news')
+    revalidateTag('news', CACHE_PROFILE)
     return { success: true }
   } catch (error: unknown) {
     console.error("Create News Error:", error)
@@ -287,7 +355,7 @@ export async function updateNews(id: number, formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news')
+    revalidateTag('news', CACHE_PROFILE)
     return { success: true }
   } catch (error: unknown) {
     console.error("Update News Error:", error)
@@ -305,7 +373,7 @@ export async function deleteNews(id: number) {
     }
     revalidatePath('/')
     revalidatePath('/admin/news')
-    revalidateTag('news')
+    revalidateTag('news', CACHE_PROFILE)
     return { success: true }
   } catch (error) {
     console.error("Delete News Error:", error)
@@ -395,7 +463,7 @@ export async function createGallery(formData: FormData) {
 
     revalidatePath('/')
     revalidatePath('/admin/gallery')
-    revalidateTag('gallery')
+    revalidateTag('gallery', CACHE_PROFILE)
     return { success: true }
   } catch (error: unknown) {
     console.error("Create Gallery Error:", error)
@@ -410,7 +478,7 @@ export async function deleteGallery(id: number) {
     await prisma.gallery.delete({ where: { id } })
     revalidatePath('/')
     revalidatePath('/admin/gallery')
-    revalidateTag('gallery')
+    revalidateTag('gallery', CACHE_PROFILE)
     return { success: true }
   } catch {
     return { success: false }
@@ -568,7 +636,7 @@ export async function updateHomeSettings(formData: FormData) {
       revalidatePath('/admin/settings')
       revalidatePath('/en')
       revalidatePath('/hy')
-      revalidateTag('home-settings')
+      revalidateTag('home-settings', CACHE_PROFILE)
       console.log('✅ [Settings] Cache revalidated')
     } catch (rvError) {
       console.warn('⚠️ [Settings] revalidatePath failed:', rvError)
@@ -824,7 +892,7 @@ export async function updateSiteConfig(formData: FormData) {
     revalidatePath('/')
     revalidatePath('/en')
     revalidatePath('/hy')
-    revalidateTag('site-config')
+    revalidateTag('site-config', CACHE_PROFILE)
     return { success: true }
   } catch {
     return { success: false, error: 'Ошибка сервера' }
