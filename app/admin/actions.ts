@@ -14,6 +14,7 @@ import { eventSchema, newsSchema, gallerySchema, homeSettingsSchema, aboutPageSc
 import { fixMojibake } from '@/lib/text-normalize'
 import type { LoginActionState, SubmitApplicationState } from '@/lib/types'
 import { ADMIN_PERMISSION_LIST, getPresetPermissions, isSuperAdmin, normalizePermissions, type AdminPermission } from '@/lib/admin-permissions'
+import { getUploadsRoot } from '@/lib/uploads'
 
 // --- КОНСТАНТЫ ---
 const UPLOAD_DIR = 'uploads' // Папка внутри public
@@ -108,8 +109,8 @@ async function uploadLocal(file: File, folder: string): Promise<string | null> {
     const filename = `${timestamp}_${randomSuffix}.${ext}`
 
     // 3. Абсолютный путь (для работы везде: Windows, Linux, Vercel, Docker)
-    const relativeFolder = path.join(UPLOAD_DIR, safeFolder)
-    const absoluteFolder = path.join(process.cwd(), PUBLIC_DIR, relativeFolder)
+    // Store uploads in a persistent location (configurable via UPLOADS_ROOT).
+    const absoluteFolder = path.join(getUploadsRoot(), safeFolder)
 
     // 4. Создаем папку рекурсивно, если нет
     if (!existsSync(absoluteFolder)) {
